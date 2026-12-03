@@ -23,9 +23,15 @@
  * Lien éditorial vers /besoins/trier-candidatures dans la conclusion du
  * « Par où commencer » (en plus du CTA sidebar et de l'inArticleCta).
  *
- * Sources (frontmatter) : APEC, Journal du Net, Usine Digitale — toutes les
- * URLs sont des hubs génériques, aucun lien cliquable intégré au corps
- * (convention maria). Les mentions dans le corps restent en clair.
+ * Sources (frontmatter) : APEC, Journal du Net, Usine Digitale.
+ *  - APEC : URL hub du brief remplacée par l'URL directe du Baromètre
+ *    Apec 4e trimestre 2026 (publié 17 nov. 2026, vérifié live) → LIEN sur
+ *    la mention « baromètre APEC du recrutement des cadres ».
+ *  - Journal du Net : URL hub générique + source non citée dans le corps →
+ *    pas de lien.
+ *  - Usine Digitale : citée dans le corps mais le site bloque les
+ *    vérifications automatiques (403 CDN), aucune URL directe fiable → pas
+ *    de lien, mention en clair conservée.
  *
  * Choix éditoriaux :
  *  - 4 semaines du « Par où commencer » reformatées en paragraphes séparés
@@ -149,7 +155,7 @@ const ARTICLE = {
       'Dans les entreprises que nous auditons chez maria, le même scénario revient à chaque recrutement attractif. Un poste publié, 250 à 600 candidatures en quelques jours, un ou deux recruteurs qui s’y attellent le soir, le week-end, entre deux réunions. Le tri prend 2 à 5 jours étalés sur 2 semaines.',
     ),
     paragraph(
-      'Pendant ce temps, trois coûts s’accumulent. Le temps RH consommé, d’abord : plusieurs journées entières sur une tâche à faible valeur quand ce temps devrait aller aux entretiens. L’expérience candidat, ensuite : un délai de premier retour supérieur à 10 jours, fréquent, qui laisse partir les meilleurs profils. Le baromètre APEC du recrutement des cadres montre que les candidats cadres les plus recherchés acceptent une offre en moyenne en 3 semaines : chaque semaine de retard dans votre pipeline coûte des profils.',
+      'Pendant ce temps, trois coûts s’accumulent. Le temps RH consommé, d’abord : plusieurs journées entières sur une tâche à faible valeur quand ce temps devrait aller aux entretiens. L’expérience candidat, ensuite : un délai de premier retour supérieur à 10 jours, fréquent, qui laisse partir les meilleurs profils. Le [baromètre APEC du recrutement des cadres](https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/barometre-apec-4e-trimestre-2026.html) montre que les candidats cadres les plus recherchés acceptent une offre en moyenne en 3 semaines : chaque semaine de retard dans votre pipeline coûte des profils.',
     ),
     paragraph(
       'Le dernier coût est le moins visible mais le plus pernicieux : la qualité du tri se dégrade avec la fatigue. Les 50 premiers CV sont lus attentivement, les 200 suivants survolés, les 100 derniers ouverts à peine. De bons candidats passent inaperçus parce qu’ils sont arrivés tard, ou parce que leur CV était formaté différemment, ou parce que le recruteur avait mal dormi.',
