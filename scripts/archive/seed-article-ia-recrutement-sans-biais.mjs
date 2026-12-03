@@ -23,9 +23,11 @@
  * Sources cliquables :
  *  - AI Act : URL directe EUR-Lex vers le règlement officiel → LIEN sur la
  *    mention dans « Pourquoi l'AI Act classe le tri de CV en haut risque ».
- *  - Défenseur des droits : URL directe vers la publication « Pour un
+ *  - Défenseur des droits : URL directe vers le guide « Pour un
  *    recrutement sans discrimination » → LIEN sur la mention dans « Les
- *    biais du tri humain ».
+ *    biais du tri humain ». L'URL `/fr/publications/pour-un-recrutement-
+ *    sans-discrimination` du brief est 404, remplacée par l'URL canonique
+ *    `/guide-pour-un-recrutement-sans-discrimination-175` vérifiée live.
  *  - Usine Digitale : URL hub trop générique → pas de lien.
  *
  * Lien éditorial vers /besoins/trier-candidatures ajouté dans la conclusion
@@ -152,7 +154,7 @@ const ARTICLE = {
   body: [
     h2('Les biais du tri humain, ce que les études mesurent'),
     paragraph(
-      'Avant de parler des risques de l’IA, il faut rappeler ce que fait un recruteur humain. Le [Défenseur des droits](https://www.defenseurdesdroits.fr/fr/publications/pour-un-recrutement-sans-discrimination) documente depuis des années des biais systématiques à l’embauche en France : préférence pour les profils ayant un nom à consonance européenne, pour les candidats issus des mêmes écoles, pour ceux qui ressemblent socialement au recruteur. Ces biais ne sont pas des intentions, ce sont des réflexes cognitifs documentés par la recherche.',
+      'Avant de parler des risques de l’IA, il faut rappeler ce que fait un recruteur humain. Le [Défenseur des droits](https://www.defenseurdesdroits.fr/guide-pour-un-recrutement-sans-discrimination-175) documente depuis des années des biais systématiques à l’embauche en France : préférence pour les profils ayant un nom à consonance européenne, pour les candidats issus des mêmes écoles, pour ceux qui ressemblent socialement au recruteur. Ces biais ne sont pas des intentions, ce sont des réflexes cognitifs documentés par la recherche.',
     ),
     paragraph(
       'À ces biais stables s’ajoutent des biais de situation : la fatigue, l’heure de la journée, le volume déjà traité. Les 50 premiers CV sont lus avec attention, les 200 suivants sont survolés, les 100 derniers ouverts à peine. Les études menées sur le tri de candidatures montrent que les profils reçus en fin de pile ont statistiquement moins de chances d’être retenus, indépendamment de leur qualité.',
