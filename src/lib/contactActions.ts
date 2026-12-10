@@ -180,6 +180,51 @@ async function sendEmailsIfConfigured(payload: {
 }
 
 /* ============================================================================
+ * Transmission au CRM maria (lead « Nouveau » dans le pipe commercial)
+ *
+ * POST sur l'entrée de capture du CRM (`/api/public/leads`), jeton en en-tête.
+ * Sans CRM_LEADS_URL ou CRM_LEAD_CAPTURE_TOKEN, on skippe silencieusement —
+ * comme les emails, une panne du CRM ne fait jamais échouer la soumission
+ * (Sanity reste la source de vérité). Délai max : 5 s.
+ * ============================================================================ */
+
+async function sendToCrmIfConfigured(payload: {
+  nom: string
+  prenom: string
+  email: string
+  telephone: string
+  message: string
+}): Promise<void> {
+  const url = process.env.CRM_LEADS_URL
+  const token = process.env.CRM_LEAD_CAPTURE_TOKEN
+  if (!url || !token) return
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        organisation: 'maria',
+        prenom: payload.prenom,
+        nom: payload.nom,
+        email: payload.email,
+        telephone: payload.telephone || undefined,
+        message: payload.message,
+      }),
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!res.ok) {
+      console.error('[contactActions] CRM a refusé le lead:', res.status, await res.text().catch(() => ''))
+    }
+  } catch (err) {
+    console.error('[contactActions] CRM injoignable:', err)
+  }
+}
+
+/* ============================================================================
  * Server action
  * ============================================================================ */
 
@@ -289,6 +334,15 @@ export async function submitContact(_prev: ContactSubmitState, formData: FormDat
       values,
     }
   }
+
+  // Lead dans le CRM — optionnel, n'échoue jamais la soumission visiteur.
+  await sendToCrmIfConfigured({
+    nom: parsed.data.nom,
+    prenom: parsed.data.prenom,
+    email: parsed.data.email,
+    telephone: parsed.data.telephone || '',
+    message: parsed.data.message,
+  })
 
   // Email optionnel — n'échoue jamais la soumission visiteur.
   await sendEmailsIfConfigured({
