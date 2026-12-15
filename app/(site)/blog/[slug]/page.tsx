@@ -85,7 +85,11 @@ export default async function ArticlePage({ params }: Params) {
     readingTime: article.readingTime ?? autoReadingTime,
   }
 
-  const related = await getRelatedArticles(slug, article.categorie.slug)
+  const related = await getRelatedArticles(
+    slug,
+    article.categorie.slug,
+    article.besoinLieRef,
+  )
 
   return (
     <>

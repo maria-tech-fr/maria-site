@@ -83,6 +83,9 @@ export type FaqItem = {
 export type Article = ArticleCard & {
   sousTitre: string | null
   updatedAt: string | null
+  /** _ref du doc pageBesoin lié (champ `besoinLie`), si défini. Sert à
+   *  prioriser les articles de la même paire dans « Sur le même sujet ». */
+  besoinLieRef: string | null
   body: ArticleBodyBlock[] | null
   tldr: string[] | null
   faq: FaqItem[] | null
@@ -202,28 +205,32 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 }
 
 /**
- * Articles suggérés : 3 articles de la même catégorie (hors article courant),
- * complétés par les plus récents toutes catégories si moins de 3 trouvés.
+ * Articles suggérés : priorité à ceux qui partagent le même besoin lié
+ * (`besoinLie`) — pour les paires HERNANDEZ/SEILLER ou BRU/SEILLER dont les
+ * deux articles traitent le même besoin sous deux angles complémentaires et
+ * ne sont pas toujours dans la même catégorie. Complété par la même catégorie,
+ * puis par les plus récents toutes catégories si moins de 3 trouvés.
  */
 export async function getRelatedArticles(
   slug: string,
   category: string,
+  besoinRef: string | null = null,
 ): Promise<ArticleCard[]> {
-  const sameCategory = await client.fetch<ArticleCard[]>(
+  const primary = await client.fetch<ArticleCard[]>(
     relatedArticlesQuery,
-    { slug, category },
+    { slug, category, besoinRef },
     { next: { revalidate: DEFAULT_REVALIDATE, tags: ['article'] } },
   )
-  if (sameCategory.length >= 3) return sameCategory.slice(0, 3)
+  if (primary.length >= 3) return primary.slice(0, 3)
 
-  const need = 3 - sameCategory.length
-  const excludeSlugs = [slug, ...sameCategory.map((a) => a.slug)]
+  const need = 3 - primary.length
+  const excludeSlugs = [slug, ...primary.map((a) => a.slug)]
   const fallback = await client.fetch<ArticleCard[]>(
     fallbackRelatedQuery,
     { slug, excludeSlugs, limit: need },
     { next: { revalidate: DEFAULT_REVALIDATE, tags: ['article'] } },
   )
-  return [...sameCategory, ...fallback].slice(0, 3)
+  return [...primary, ...fallback].slice(0, 3)
 }
 
 export async function getArticleSlugs(): Promise<string[]> {

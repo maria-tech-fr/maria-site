@@ -67,6 +67,14 @@ export const article = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: 'besoinLie',
+      title: 'Besoin lié (pour « Sur le même sujet »)',
+      description: 'Optionnel. Si deux articles d\'une paire partagent le même besoin, ils se suggèrent mutuellement dans le bloc « Sur le même sujet » au bas de l\'article, même s\'ils sont dans des catégories différentes. Non défini : fallback sur la catégorie.',
+      type: 'reference',
+      group: 'meta',
+      to: [{ type: 'pageBesoin' }],
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Date de publication',
       type: 'datetime',

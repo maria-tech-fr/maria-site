@@ -129,6 +129,7 @@ const ARTICLE = {
   featured: false,
   categorie: { _type: 'reference', _ref: 'articleCategorie-methode-gouvernance' },
   auteur: { _type: 'reference', _ref: 'auteur-alexandre-bru' },
+  besoinLie: { _type: 'reference', _ref: 'besoin-securiser-usage-ia' },
 
   tldr: [
     '80 % des dirigeants français utilisent l’IA chaque semaine (Microsoft / YouGov 2026), mais 61 % des salariés utilisateurs passent par des comptes personnels, hors cadre entreprise.',
@@ -155,6 +156,10 @@ const ARTICLE = {
     ),
 
     h2('Risque 1 : fuite de données via le shadow AI'),
+    definition(
+      'Shadow AI',
+      'Usage d’outils d’IA par les collaborateurs sans validation ni cadre officiel, le plus souvent via des comptes personnels sur des appareils professionnels. Ni la direction, ni la DSI, ni le DPO n’ont connaissance ni contrôle des données envoyées, de leur conservation ou de leur réutilisation par le fournisseur tiers.',
+    ),
     paragraph(
       'Le premier risque n’est pas technique, il est comportemental. Un collaborateur qui colle un contrat, une liste de clients ou un bout de code dans un ChatGPT personnel envoie ces données vers un service tiers, sans contrat, sans traçabilité, sans contrôle sur leur conservation ou leur réutilisation.',
     ),
@@ -174,6 +179,10 @@ const ARTICLE = {
     ),
 
     h2('Risque 3 : prompt injection et manipulation des sorties'),
+    definition(
+      'Prompt injection',
+      'Attaque qui insère, dans une donnée traitée par un modèle d’IA (email, document, page web lue par un agent), des instructions cachées qui modifient son comportement. Objectif : exfiltrer des données, exécuter des actions non prévues, ou détourner l’agent de son périmètre de supervision humaine.',
+    ),
     paragraph(
       'La prompt injection consiste à insérer, dans une donnée traitée par le modèle (un email, un document, une page web lue par un agent), des instructions cachées qui modifient son comportement. Un agent IA qui lit automatiquement les emails entrants peut ainsi être détourné pour exfiltrer des données ou exécuter des actions non prévues.',
     ),
@@ -209,17 +218,17 @@ const ARTICLE = {
 
     h3('Palier 1 : Audit express de cartographie'),
     paragraph(
-      '**Entre 2 000 et 5 000 €, délai de 2 à 3 semaines.** Cartographie des usages IA déclarés et des outils en shadow, inventaire des données concernées, identification des 5 à 10 risques prioritaires, note de synthèse pour la direction. Convient aux PME jusqu’à 50 collaborateurs ou à une direction métier d’un groupe plus grand.',
+      '**Entre 2 000 et 4 000 €, délai de 2 à 3 semaines.** Cartographie des usages IA déclarés et des outils en shadow, inventaire des données concernées, identification des 5 à 10 risques prioritaires, note de synthèse pour la direction. Convient aux PME jusqu’à 50 collaborateurs ou à une direction métier d’un groupe plus grand.',
     ),
 
     h3('Palier 2 : Audit complet avec plan d’action'),
     paragraph(
-      '**Entre 5 000 et 8 000 €, délai de 4 à 6 semaines.** Palier 1 étendu, plus revue des contrats fournisseurs, évaluation de la conformité CNIL / ANSSI / RGPD, plan de remédiation priorisé, maquette de charte interne. Convient aux ETI ou aux groupes qui veulent démarrer sur un périmètre maîtrisable.',
+      '**Entre 4 000 et 6 500 €, délai de 4 à 6 semaines.** Palier 1 étendu, plus revue des contrats fournisseurs, évaluation de la conformité CNIL / ANSSI / RGPD, plan de remédiation priorisé, maquette de charte interne. Convient aux ETI ou aux groupes qui veulent démarrer sur un périmètre maîtrisable.',
     ),
 
     h3('Palier 3 : Audit et accompagnement de sécurisation'),
     paragraph(
-      '**Entre 8 000 et 15 000 €, délai de 6 à 10 semaines.** Palier 2 étendu, plus accompagnement sur la mise en place (filtrage entrées/sorties, journalisation, environnement cloisonné), formation du référent interne, revue à 30 et 90 jours. Convient aux groupes qui structurent leur gouvernance IA sur 12 mois.',
+      '**Entre 6 500 et 12 000 €, délai de 6 à 10 semaines.** Palier 2 étendu, plus accompagnement sur la mise en place (filtrage entrées/sorties, journalisation, environnement cloisonné), formation du référent interne, revue à 30 et 90 jours. Convient aux groupes qui structurent leur gouvernance IA sur 12 mois.',
     ),
     paragraph(
       'Ces fourchettes couvrent les prestations d’accompagnement. Elles n’incluent pas les licences des outils IA, ni les investissements d’infrastructure éventuels (SecNumCloud, hébergement on premise).',
@@ -276,7 +285,7 @@ const ARTICLE = {
 
     h2('En résumé'),
     paragraph(
-      'Déployer l’IA en entreprise sans cadre de sécurité, c’est accepter cinq risques majeurs : fuite de données via shadow AI, décisions sur hallucinations, manipulation par prompt injection, dépendance fournisseur, chaîne d’approvisionnement non maîtrisée. La CNIL et l’ANSSI ont publié des cadres de référence opérationnels qu’il suffit d’appliquer. L’audit sécurité IA se cadre en 3 paliers (2 000 à 15 000 €, 2 à 10 semaines) et les conditions non négociables tiennent en quatre lignes : cartographie, charte, contrat, supervision humaine. Le risque n’est pas d’aller trop vite, c’est de ne pas voir les usages qui sont déjà là.',
+      'Déployer l’IA en entreprise sans cadre de sécurité, c’est accepter cinq risques majeurs : fuite de données via shadow AI, décisions sur hallucinations, manipulation par prompt injection, dépendance fournisseur, chaîne d’approvisionnement non maîtrisée. La CNIL et l’ANSSI ont publié des cadres de référence opérationnels qu’il suffit d’appliquer. L’audit sécurité IA se cadre en 3 paliers (2 000 à 12 000 €, 2 à 10 semaines) et les conditions non négociables tiennent en quatre lignes : cartographie, charte, contrat, supervision humaine. Le risque n’est pas d’aller trop vite, c’est de ne pas voir les usages qui sont déjà là.',
     ),
   ],
 
@@ -309,7 +318,7 @@ const ARTICLE = {
       _key: 'faq-5',
       question: 'Combien coûte un audit sécurité IA ?',
       reponse:
-        'Entre 2 000 et 15 000 € selon le périmètre : 2 000 à 5 000 pour une cartographie express, 5 000 à 8 000 pour un audit complet avec plan d’action, 8 000 à 15 000 pour un accompagnement complet de sécurisation.',
+        'Entre 2 000 et 12 000 € selon le périmètre : 2 000 à 4 000 pour une cartographie express, 4 000 à 6 500 pour un audit complet avec plan d’action, 6 500 à 12 000 pour un accompagnement complet de sécurisation.',
     },
   ],
 

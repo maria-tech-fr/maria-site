@@ -139,6 +139,7 @@ const ARTICLE = {
   featured: false,
   categorie: { _type: 'reference', _ref: 'articleCategorie-strategie-ia' },
   auteur: { _type: 'reference', _ref: 'auteur-matthieu-seiller' },
+  besoinLie: { _type: 'reference', _ref: 'besoin-securiser-usage-ia' },
 
   tldr: [
     'Le 12 juin 2026, l’accès à Claude Fable 5 et Mythos 5 a été suspendu pour les utilisateurs non américains, sans préavis (Banque des Territoires, juin 2026).',
@@ -165,6 +166,10 @@ const ARTICLE = {
     ),
 
     h2('Qu’est-ce qu’une IA « souveraine », concrètement'),
+    definition(
+      'IA souveraine',
+      'Une IA souveraine cumule trois dimensions : hébergement des données en UE, droit applicable au fournisseur européen (non soumis au Cloud Act américain), et portabilité technique vers d’autres solutions. Peu d’offres remplissent les trois critères à 100 %. Le choix se fait en évaluant chaque dimension selon la criticité des données concernées, cas d’usage par cas d’usage.',
+    ),
     paragraph(
       'Le terme circule beaucoup, souvent avec des définitions floues. Pour cadrer les choix, trois dimensions se cumulent.',
     ),

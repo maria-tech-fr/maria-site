@@ -412,6 +412,7 @@ export const articleBySlugQuery = defineQuery(`
     featured,
     coverImage{ asset->{ _id, url, metadata{ dimensions } }, hotspot, crop, alt },
     categorie->{ "slug": slug.current, libelle, description },
+    "besoinLieRef": besoinLie._ref,
     auteur->{ nom, role, bio, avatar{ asset->{ _id, url } } },
     body[]{
       ...,
@@ -439,14 +440,28 @@ export const articleBySlugQuery = defineQuery(`
   }
 `)
 
-/** Articles suggérés : même catégorie, exclusion du courant, par date desc. */
+/**
+ * Articles suggérés. Priorité au besoin partagé (paires HERNANDEZ/SEILLER ou
+ * BRU/SEILLER qui traitent le même besoin sous deux angles complémentaires et
+ * sont souvent dans des catégories différentes), complété par la même
+ * catégorie. On remonte au plus 3, triés par date desc.
+ */
 export const relatedArticlesQuery = defineQuery(`
   *[_type == "article"
     && defined(slug.current)
     && ${NOT_ARCHIVED}
     && slug.current != $slug
-    && categorie->slug.current == $category
-  ] | order(publishedAt desc) [0...3] ${articleCardProjection}
+    && (
+      ($besoinRef != null && besoinLie._ref == $besoinRef)
+      || categorie->slug.current == $category
+    )
+  ] | order(
+    select(
+      $besoinRef != null && besoinLie._ref == $besoinRef => 0,
+      1
+    ) asc,
+    publishedAt desc
+  ) [0...3] ${articleCardProjection}
 `)
 
 /** Fallback : si pas assez d'articles dans la catégorie, on prend les plus récents toutes catégories. */
